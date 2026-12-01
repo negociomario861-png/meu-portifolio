@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#93c5fd"/></linearGradient></defs>
+  <rect width="600" height="600" rx="40" fill="url(#g)"/>
+  <circle cx="300" cy="220" r="115" fill="#2563eb" opacity=".18"/>
+  <circle cx="300" cy="220" r="82" fill="#fff"/>
+  <path d="M155 520c18-112 77-170 145-170s127 58 145 170" fill="#fff"/>
+  <text x="300" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="92" font-weight="bold" fill="#2563eb">?</text>
+  <text x="300" y="565" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#1e40af">Substitua por sua foto</text>
+</svg>
