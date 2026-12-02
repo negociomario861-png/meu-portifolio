@@ -1,32 +1,50 @@
-// Formulário de contato: valida campos e apresenta feedback na própria página.
 const formulario = document.querySelector("#form-contato");
 const mensagemRetorno = document.querySelector("#mensagem-retorno");
 const ano = document.querySelector("#ano");
+const menuToggle = document.querySelector(".menu-toggle");
+const navegacao = document.querySelector("#nav-principal");
 
-ano.textContent = new Date().getFullYear();
+if (ano) ano.textContent = new Date().getFullYear();
 
-formulario.addEventListener("submit", function (evento) {
-  evento.preventDefault(); // Evita recarregar a página ao enviar.
+if (menuToggle && navegacao) {
+  menuToggle.addEventListener("click", () => {
+    const aberto = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!aberto));
+    menuToggle.setAttribute("aria-label", aberto ? "Abrir menu" : "Fechar menu");
+    navegacao.classList.toggle("is-open", !aberto);
+  });
 
-  const nome = formulario.querySelector("#nome").value.trim();
-  const email = formulario.querySelector("#email").value.trim();
-  const mensagem = formulario.querySelector("#mensagem").value.trim();
+  navegacao.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navegacao.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menu");
+    });
+  });
+}
 
-  if (nome === "" || email === "" || mensagem === "") {
-    mensagemRetorno.textContent = "Por favor, preencha seu nome, e-mail e mensagem.";
-    mensagemRetorno.style.color = "#dc2626";
-    return;
-  }
+if (formulario && mensagemRetorno) {
+  formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    const nome = formulario.querySelector("#nome").value.trim();
+    const email = formulario.querySelector("#email").value.trim();
+    const mensagem = formulario.querySelector("#mensagem").value.trim();
+    const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  // Verificação simples do formato do e-mail.
-  const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!formatoEmail.test(email)) {
-    mensagemRetorno.textContent = "Digite um endereço de e-mail válido.";
-    mensagemRetorno.style.color = "#dc2626";
-    return;
-  }
+    mensagemRetorno.className = "";
+    if (!nome || !email || !mensagem) {
+      mensagemRetorno.textContent = "Preencha seu nome, e-mail e mensagem.";
+      mensagemRetorno.classList.add("form-error");
+      return;
+    }
+    if (!formatoEmail.test(email)) {
+      mensagemRetorno.textContent = "Digite um endereço de e-mail válido.";
+      mensagemRetorno.classList.add("form-error");
+      return;
+    }
 
-  mensagemRetorno.textContent = `Obrigado pelo contato, ${nome}! Sua mensagem foi registrada nesta demonstração.`;
-  mensagemRetorno.style.color = "#16a34a";
-  formulario.reset();
-});
+    mensagemRetorno.textContent = `Obrigado, ${nome}! Os dados foram validados. Para receber mensagens, ainda é necessário conectar um serviço de formulário.`;
+    mensagemRetorno.classList.add("form-success");
+    formulario.reset();
+  });
+}
